@@ -1,59 +1,53 @@
-Start-Process index.html<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Store Home</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <nav class="navbar">
-    <div class="brand">MyStore</div>
-    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="#products">Shop</a></li>
-      <li><a href="#cart" id="cart-link">Cart</a></li>
-      <li><a href="login.html" id="auth-link">Login</a></li>
-    </ul>
-  </nav>
-  <header class="hero">
-    <h1>Discover Your Next Favorite Product</h1>
-    <p>Quality items, curated for you. Simple demo storefront.</p>
-    <a href="#products" class="cta">Browse Products</a>
-  </header>
-  <main>
-    <section id="products" class="products-grid">
-      <h2>Featured Products</h2>
-      <div class="grid">
-        <div class="product-card">
-          <img src="https://via.placeholder.com/200" alt="Product 1" />
-          <h3>Product One</h3>
-          <p class="price">$24.99</p>
-          <button class="add-btn" data-name="Product One">Add to Cart</button>
-        </div>
-        <div class="product-card">
-          <img src="https://via.placeholder.com/200" alt="Product 2" />
-          <h3>Product Two</h3>
-          <p class="price">$39.99</p>
-          <button class="add-btn" data-name="Product Two">Add to Cart</button>
-        </div>
-        <div class="product-card">
-          <img src="https://via.placeholder.com/200" alt="Product 3" />
-          <h3>Product Three</h3>
-          <p class="price">$18.50</p>
-          <button class="add-btn" data-name="Product Three">Add to Cart</button>
-        </div>
-        <div class="product-card">
-          <img src="https://via.placeholder.com/200" alt="Product 4" />
-          <h3>Product Four</h3>
-          <p class="price">$12.00</p>
-          <button class="add-btn" data-name="Product Four">Add to Cart</button>
-        </div>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MyStore – Demo Shop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <div class="brand">MyStore</div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a role="menuitem" href="index.html" class="active">Home</a></li>
+          <li role="none"><a role="menuitem" href="#products">Shop</a></li>
+          <li role="none"><a role="menuitem" href="login.html" id="auth-link">Login</a></li>
+          <li role="none"><button role="menuitem" id="theme-toggle" class="ghost" aria-label="Toggle theme">🌙</button></li>
+        </ul>
+        <div class="cart-indicator" id="cart-indicator" aria-live="polite" title="Items in cart">0</div>
+      </nav>
+      <div class="hero">
+        <h1>Quality Products. Zero Backend.</h1>
+        <p>A purely static demo storefront with dynamic rendering and local cart.</p>
+        <a href="#products" class="cta">Browse Products</a>
       </div>
-    </section>
-  </main>
-  <footer class="footer">&copy; <span id="year"></span> MyStore Demo</footer>
-  <script src="script.js"></script>
-</body>
+    </header>
+    <main id="main">
+      <section class="toolbar" aria-label="Product tools">
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Search products…" aria-label="Search products" />
+        </div>
+        <div class="user-greeting" id="user-greeting" aria-live="polite"></div>
+      </section>
+      <section id="products" class="products-section" aria-labelledby="products-title">
+        <h2 id="products-title">Products</h2>
+        <div id="products-grid" class="grid" aria-live="polite"></div>
+        <p id="no-results" class="muted" hidden>No products match your search.</p>
+      </section>
+      <section id="cart" class="cart-section" aria-labelledby="cart-title">
+        <h2 id="cart-title">Cart</h2>
+        <div id="cart-items" class="cart-items" aria-live="polite"></div>
+        <div class="cart-summary">
+          <span id="cart-total-label">Total:</span>
+          <strong id="cart-total">$0.00</strong>
+          <button id="cart-clear" class="ghost small" disabled>Clear Cart</button>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">&copy; <span id="year"></span> MyStore Static Demo</footer>
+    <script src="script.js" defer></script>
+  </body>
 </html>

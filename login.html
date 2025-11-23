@@ -1,38 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login - MyStore</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <nav class="navbar">
-    <div class="brand">MyStore</div>
-    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#products">Shop</a></li>
-      <li><a href="index.html#cart" id="cart-link">Cart</a></li>
-      <li><a href="login.html" class="active" id="auth-link">Login</a></li>
-    </ul>
-  </nav>
-  <main class="auth-container">
-    <form id="login-form" class="card">
-      <h1>Login</h1>
-      <div class="field">
-        <label for="username">Username</label>
-        <input id="username" name="username" type="text" required placeholder="Enter username" />
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" required placeholder="Enter password" />
-      </div>
-      <button type="submit" class="cta full">Login</button>
-      <p id="login-msg" class="msg" aria-live="polite"></p>
-    </form>
-  </main>
-  <footer class="footer">&copy; <span id="year"></span> MyStore Demo</footer>
-  <script src="script.js"></script>
-</body>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login – MyStore</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar" aria-label="Primary">
+      <div class="brand">MyStore</div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a role="menuitem" href="index.html">Home</a></li>
+        <li role="none"><a role="menuitem" href="index.html#products">Shop</a></li>
+        <li role="none"><a role="menuitem" href="login.html" class="active" id="auth-link">Login</a></li>
+        <li role="none"><button role="menuitem" id="theme-toggle" class="ghost" aria-label="Toggle theme">🌙</button></li>
+      </ul>
+    </nav>
+    <main class="auth-container">
+      <form id="login-form" class="card" autocomplete="on" novalidate>
+        <h1>Account Login</h1>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required placeholder="yourname" minlength="2" />
+        </div>
+        <div class="field password-field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" required placeholder="••••••" minlength="4" />
+            <button type="button" id="toggle-pass" class="ghost small" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="cta full">Login</button>
+        <p class="alt-link">No account? <a href="#" id="fake-register">Register (demo)</a></p>
+        <p id="login-msg" class="msg" aria-live="polite"></p>
+      </form>
+    </main>
+    <footer class="footer">&copy; <span id="year"></span> MyStore Static Demo</footer>
+    <script src="script.js" defer></script>
+  </body>
 </html>

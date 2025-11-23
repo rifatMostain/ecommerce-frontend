@@ -1,26 +1,72 @@
-# Node / tooling (if later added)
+### Frontend / Web Project Git Ignore ###
+
+# Dependencies / package managers
 node_modules/
-.dist/
-.build/
-.tmp/
+jspm_packages/
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Build / output directories
+dist/
+build/
+.cache/
+coverage/
+out/
+temp/
+tmp/
+
+# Static asset pipelines
 *.log
+*.pid
+*.seed
+*.tgz
 
-# Editors
+# Tools / bundlers
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+.webpack/
+
+# Editors / IDEs
 .vscode/
 .idea/
 *.swp
+*.sublime-workspace
+*.sublime-project
 
-# OS files
+# OS / Misc
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# Environment / credentials
+# Env / secrets
 .env*
+*.local
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+
+# Optional lockfiles (choose one to keep)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Cache / artifact patterns
+*.cache
+*.coverage
+*.DS_Store?
+
+# Generated assets
+*.map
+
+# Testing
+jest-html-reporters-*.html
+playwright-report/
 
 # Misc
-*.zip
+*.orig
+*.bak

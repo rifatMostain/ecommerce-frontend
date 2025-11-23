@@ -1,27 +1,55 @@
-# E-commerce Frontend (Demo)
+# MyStore Static Demo Frontend
 
-This folder contains a minimal static frontend for a demo e-commerce store: a home page with a navbar and a login page with simple client‑side authentication simulation.
+Modern, fully static e‑commerce demo: dynamic product rendering, local cart, theme toggle, and simulated auth – all without a backend.
 
-## Files
-- `index.html` – Home page with hero section and sample product grid.
-- `login.html` – Login form (username/password). On success, stores the user in `localStorage` and redirects to home.
-- `styles.css` – Shared styling, responsive navbar, layout and form styles.
-- `script.js` – Handles mobile nav toggle, simulated login/logout, cart additions (localStorage only).
+## Overview
+The project showcases a clean architecture for a static storefront using only vanilla HTML/CSS/JS. Products are defined in a JavaScript array and rendered at runtime. State (cart + user + theme) persists in `localStorage`.
 
-## Features
-- Responsive navbar (collapses into toggle under 760px).
-- Simple product cards with Add to Cart animation (localStorage only).
-- Simulated login (no backend; credentials are not validated server-side).
-- Logout link replaces Login when a user is stored.
+## Key Features
+- Dynamic product grid (rendered from an in‑memory array)
+- Search filtering (client-side, instant updates)
+- Local cart with add/remove/clear and running total
+- Theme toggle (light/dark) persisted across sessions
+- Simulated login & logout (no password validation, demonstration only)
+- Accessible markup (ARIA live regions, descriptive labels, buttons vs links)
+- Responsive layout (mobile nav drawer at < 800px)
 
-## Usage
-Just open `index.html` (double-click or serve locally). For login, navigate to `login.html`.
+## File Structure
+- `index.html` – Main storefront, search bar, products & cart sections.
+- `login.html` – Login form with show/hide password & demo register link.
+- `styles.css` – Theming variables, components, responsive utilities.
+- `script.js` – Rendering, search, cart logic, theme & auth state.
+- `.gitignore` – Common frontend + OS + tooling ignores.
 
-To run a lightweight local server (optional), from the repo root you can use:
+## Quick Start
+Open `index.html` directly OR run a lightweight server:
+
 ```powershell
-python -m http.server 8000
+python -m http.server 5500
 ```
-Then browse to: `http://localhost:8000/ecommerce-frontend/index.html`
 
-## Notes
-This is purely frontend static content. Replace the simulated auth with real API calls when you add a backend.
+Then visit: `http://localhost:5500/index.html`
+
+Or with Node (optional):
+```powershell
+npx serve .
+```
+
+## Customization
+Edit the `products` array in `script.js` to change products. Replace placeholder image URLs with your assets or a CDN. Integrate a real backend by replacing the auth/cart logic with API calls.
+
+## Extending
+1. Replace localStorage cart with synced server cart.
+2. Add pagination and categories.
+3. Introduce product detail modal or page.
+4. Swap alert() preview with a custom dialog component.
+5. Add Service Worker for offline caching.
+
+## Disclaimer
+All interactions are client-side only; do not use the simulated authentication in production. Prices and items are mock data.
+
+## License
+Add a license of your choice (MIT, Apache-2.0, etc.) if you publish publicly.
+
+---
+Happy hacking!
