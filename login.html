@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - MyStore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">MyStore</div>
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#cart" id="cart-link">Cart</a></li>
+      <li><a href="login.html" class="active" id="auth-link">Login</a></li>
+    </ul>
+  </nav>
+  <main class="auth-container">
+    <form id="login-form" class="card">
+      <h1>Login</h1>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required placeholder="Enter username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required placeholder="Enter password" />
+      </div>
+      <button type="submit" class="cta full">Login</button>
+      <p id="login-msg" class="msg" aria-live="polite"></p>
+    </form>
+  </main>
+  <footer class="footer">&copy; <span id="year"></span> MyStore Demo</footer>
+  <script src="script.js"></script>
+</body>
+</html>
